@@ -1,0 +1,12 @@
+import { defineConfig } from "cf/config";
+
+export default defineConfig({
+  worker: {
+    "name": "menuminimal",
+    "compatibilityDate": "2026-10-06",
+    "observability": {
+      "enabled": true
+    },
+    "domains": ["menuminimal.melvynx.dev"]
+  }
+});

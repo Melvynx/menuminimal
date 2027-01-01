@@ -1,0 +1,166 @@
+<!doctype html><meta charset="utf-8" /><title>MenuMinimal · Les Alpes</title>
+<style>
+  body {
+    margin: 0;
+  }
+  canvas {
+    display: block;
+  }
+</style>
+<canvas width="2880" height="1100"></canvas>
+<script>
+  // Original layered alpine landscape. Render once at 2x and export as WebP.
+  const c = document.querySelector("canvas"),
+    g = c.getContext("2d");
+  g.scale(2, 2);
+  let seed = 92011;
+  function r() {
+    return (seed = (seed * 16807) % 2147483647) / 2147483647;
+  }
+  function grad(a, b, ...stops) {
+    const t = g.createLinearGradient(0, a, 0, b);
+    stops.forEach((v, i) => t.addColorStop(i / (stops.length - 1), v));
+    return t;
+  }
+  g.fillStyle = grad(0, 390, "#d7eaff", "#e9f4fe", "#fff3e4", "#ffcfaa");
+  g.fillRect(0, 0, 1440, 550);
+  function haze(x, y, w, h, color) {
+    g.save();
+    g.translate(x, y);
+    g.scale(w, h);
+    const t = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+    t.addColorStop(0, color);
+    t.addColorStop(1, "#ffffff00");
+    g.fillStyle = t;
+    g.fillRect(-1, -1, 2, 2);
+    g.restore();
+  }
+  for (let i = 0; i < 95; i++)
+    haze(r() * 1440, 146 + r() * 139, r() * 210 + 28, r() * 6 + 2, "#ffffffe0");
+  haze(870, 260, 500, 165, "#fffad4");
+  function ridge(pts, color, rough = 1, trees = 0, treeColor = color) {
+    let line = [];
+    function seg(x, y, X, Y) {
+      if (X - x < 0.65) {
+        line.push([x, y]);
+        return;
+      }
+      let m = (x + X) / 2,
+        n = (y + Y) / 2 + (r() - 0.5) * Math.pow(X - x, 0.68) * rough;
+      seg(x, y, m, n);
+      seg(m, n, X, Y);
+    }
+    for (let i = 2; i < pts.length; i += 2) seg(...pts.slice(i - 2, i + 2));
+    g.beginPath();
+    g.moveTo(-2, 560);
+    for (const [x, y] of line) g.lineTo(x, y);
+    g.lineTo(1442, 560);
+    g.fillStyle = color;
+    g.fill();
+    if (trees)
+      for (const [x, y] of line)
+        if (r() > 0.46) {
+          const h =
+            trees *
+            (0.12 + r() ** 3) *
+            (0.5 + 0.18 * Math.sin(x / 20) + 0.35 * Math.sin(x / 51));
+          g.fillStyle = treeColor;
+          g.beginPath();
+          g.moveTo(x, y - h);
+          for (let i = 1; i <= 9; i++) {
+            g.lineTo(
+              x + i * 0.018 * h * (0.5 + r() * 0.55),
+              y - h + (i * h) / 8,
+            );
+            g.lineTo(x + i * 0.008 * h, y - h + ((i - 0.7) * h) / 8);
+          }
+          g.lineTo(x, y + 3);
+          for (let i = 9; i >= 1; i--) {
+            g.lineTo(
+              x - i * 0.017 * h * (0.6 + r() * 0.44),
+              y - h + (i * h) / 8,
+            );
+            g.lineTo(x - i * 0.008 * h, y - h + ((i - 1) * h) / 8);
+          }
+          g.fill();
+        }
+  }
+  ridge(
+    [
+      -2, 200, 190, 228, 306, 211, 468, 257, 584, 233, 803, 274, 986, 210, 1060,
+      243, 1250, 159, 1442, 221,
+    ],
+    grad(175, 340, "#aac9f1", "#f5e4d7"),
+    1.85,
+  );
+  ridge(
+    [
+      -2, 180, 158, 246, 260, 259, 384, 305, 500, 271, 680, 317, 770, 298, 882,
+      314, 980, 274, 1130, 262, 1244, 222, 1442, 141,
+    ],
+    grad(170, 354, "#709ee0", "#c1d4ef"),
+    1.65,
+  );
+  ridge(
+    [
+      -2, 93, 65, 136, 157, 155, 258, 237, 325, 246, 419, 301, 554, 339, 738,
+      364, 911, 310, 1017, 306, 1124, 258, 1213, 279, 1366, 206, 1442, 185,
+    ],
+    grad(135, 400, "#5489da", "#a7c7f5"),
+    1.1,
+  );
+  ridge(
+    [
+      -2, 208, 104, 235, 214, 309, 400, 341, 601, 377, 846, 358, 977, 328, 1110,
+      346, 1346, 249, 1442, 247,
+    ],
+    grad(247, 425, "#356cc6", "#8eb7f2"),
+    1,
+    5,
+  );
+  ridge(
+    [
+      -2, 257, 171, 322, 315, 344, 466, 405, 644, 419, 830, 377, 1043, 353,
+      1299, 301, 1442, 274,
+    ],
+    grad(250, 488, "#245abc", "#739fdf"),
+    0.74,
+    9,
+  );
+  ridge(
+    [
+      -2, 281, 163, 334, 250, 366, 448, 388, 603, 438, 835, 456, 1111, 387,
+      1306, 365, 1442, 323,
+    ],
+    grad(275, 498, "#153e94", "#4b80cc"),
+    0.65,
+    14,
+  );
+  ridge(
+    [-2, 380, 318, 428, 545, 479, 770, 496, 950, 448, 1260, 392, 1442, 345],
+    grad(340, 540, "#0e327c", "#2e61aa"),
+    0.55,
+    24,
+  );
+  ridge(
+    [
+      -2, 358, 106, 389, 303, 431, 524, 511, 720, 510, 1056, 482, 1246, 426,
+      1442, 387,
+    ],
+    grad(360, 550, "#0c275e", "#184991"),
+    0.56,
+    44,
+  );
+  ridge(
+    [-2, 407, 153, 454, 445, 521, 703, 560, 944, 542, 1310, 480, 1442, 417],
+    grad(410, 550, "#0f2d66", "#091e41"),
+    0.42,
+    88,
+  );
+  let pixels = g.getImageData(0, 0, c.width, c.height);
+  for (let i = 0; i < pixels.data.length; i += 4) {
+    let n = (r() + r() - 1) * 8 * Math.min(1, (i / pixels.data.length) * 4);
+    for (let j = 0; j < 3; j++) pixels.data[i + j] += n;
+  }
+  g.putImageData(pixels, 0, 0);
+</script>

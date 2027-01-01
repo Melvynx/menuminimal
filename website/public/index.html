@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MenuMinimal — Ta barre des menus sur deux lignes pour Mac</title>
+    <meta
+      name="description"
+      content="Garde tes icônes préférées en haut du Mac et retrouve les autres en un clic. Une app native gratuite pour macOS 26 sur Mac Apple silicon."
+    />
+    <meta name="theme-color" content="#c5e0ff" />
+    <link rel="canonical" href="https://menuminimal.melvynx.dev/" />
+    <link rel="icon" href="icon.webp" />
+    <link
+      rel="preload"
+      href="geist.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="MenuMinimal — De l’air dans ta barre des menus."
+    />
+    <meta
+      property="og:description"
+      content="Range tes icônes sur deux lignes et retrouve chaque menu en un clic. Gratuit sur Mac."
+    />
+    <meta
+      property="og:image"
+      content="https://menuminimal.melvynx.dev/preview.png"
+    />
+    <meta property="og:url" content="https://menuminimal.melvynx.dev/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="demo.js" defer></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+      <symbol id="apple" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          d="M17.34.5c.16 1.48-.54 2.98-1.42 4.03-.88 1.04-2.32 1.85-3.74 1.74-.17-1.45.57-2.99 1.4-3.92C14.5 1.29 16.07.55 17.34.5ZM21.89 17.23c-.48 1.17-.7 1.7-1.33 2.74-1.01 1.57-2.36 3.53-4.02 3.54-1.48.02-1.87-.94-3.88-.93-1.98.01-2.44.96-3.93.95-1.66-.01-2.94-1.8-3.96-3.36C1.88 15.77 1.6 10.6 3.36 8.05 4.6 6.24 6.53 5.85 7.72 5.85c1.78 0 2.88 1 4.36 1 1.45 0 2.34-1.01 4.35-1.01 1.58 0 3.24.85 4.44 2.33-4.14 2.26-3.47 8 .99 9.06Z"
+        />
+      </symbol>
+    </svg>
+    <main>
+      <section class="hero">
+        <header>
+          <a href="./" class="brand"
+            ><img src="icon.webp" alt="" width="44" height="44" />MenuMinimal</a
+          >
+          <nav>
+            <a href="#installation">Installation</a
+            ><a href="https://melvynx.dev/apps"
+              >Mes apps <span aria-hidden="true">↗</span></a
+            >
+          </nav>
+        </header>
+        <div class="intro">
+          <h1>De l’air dans ta<br />barre des menus<span>.</span></h1>
+          <p>
+            Garde tes icônes préférées en haut du Mac.<br />Retrouve les autres
+            en un clic sur « … ».
+          </p>
+          <a class="cta" href="download/MenuMinimal.zip" download
+            ><svg aria-hidden="true"><use href="#apple" /></svg>Télécharger pour
+            Mac</a
+          >
+          <small>Gratuit <b>·</b> macOS 26+ <b>·</b> Apple silicon</small>
+        </div>
+        <div
+          class="demo"
+          role="group"
+          aria-label="Démo interactive de MenuMinimal"
+        >
+          <div class="glass top">
+            <button
+              id="toggle"
+              aria-expanded="true"
+              aria-controls="lower"
+              aria-label="Autres icônes"
+            >
+              <i></i><i></i><i></i>
+            </button>
+            <span id="active" hidden></span>
+            <img src="glyphs/screen.png" alt="DisplayBuddy" />
+            <img src="glyphs/capture.png" alt="CleanShot X" />
+            <img class="wide" src="glyphs/clean.png" alt="CleanMyMac" />
+            <img src="glyphs/battery.png" alt="Batterie" />
+            <img src="glyphs/control.png" alt="Centre de contrôle" />
+            <time>Ven. 1 janv. 16:35</time>
+          </div>
+          <div class="glass" id="lower">
+            <button aria-label="Spotlight">
+              <img src="glyphs/spotlight.png" alt="" />
+            </button>
+            <button aria-label="Telegram">
+              <img src="glyphs/telegram.png" alt="" />
+            </button>
+            <button aria-label="Dessiner">
+              <img src="glyphs/dessiner.png" alt="" />
+            </button>
+            <button aria-label="SwitchResX">
+              <img src="glyphs/switch.png" alt="" />
+            </button>
+            <button aria-label="Postgres">
+              <img src="glyphs/postgres.png" alt="" />
+            </button>
+            <button aria-label="Portly">
+              <img src="glyphs/portly.png" alt="" />
+            </button>
+            <button aria-label="1Password">
+              <img src="glyphs/pass.png" alt="" />
+            </button>
+            <button aria-label="Clavier">
+              <img src="glyphs/keyboard.png" alt="" />
+            </button>
+          </div>
+          <p class="hint" aria-live="polite">
+            Clique sur une icône pour essayer
+          </p>
+        </div>
+      </section>
+      <section class="layout block">
+        <div>
+          <p class="kicker">Disposition</p>
+          <h2>Chaque icône <br />à sa place.</h2>
+          <p>
+            Un clic droit sur « … » ouvre les réglages. Fais glisser une icône
+            d’une ligne à l’autre, puis clique sur « Appliquer ».
+          </p>
+          <p>
+            Quand tu sélectionnes Portly sur la deuxième ligne, son icône
+            remonte le temps d’utiliser son menu. Elle se range dès que tu as
+            terminé.
+          </p>
+        </div>
+        <img
+          loading="lazy"
+          src="settings.webp"
+          width="1412"
+          height="1324"
+          alt="Réglages de MenuMinimal avec cinq icônes toujours visibles et onze sur la deuxième ligne."
+        />
+      </section>
+      <section class="help block" id="installation">
+        <div>
+          <p class="kicker">Installation</p>
+          <h2>Sur ton Mac.</h2>
+          <a href="download/MenuMinimal.zip" download class="cta"
+            ><svg aria-hidden="true"><use href="#apple" /></svg>Télécharger pour
+            Mac</a
+          ><small>Version 2.0 <b>·</b> ZIP de 1,6 Mo</small>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>Comment installer MenuMinimal ?</summary>
+            <p>
+              Ouvre le ZIP, glisse MenuMinimal dans Applications et lance l’app.
+              Autorise l’accessibilité et l’enregistrement de l’écran dans
+              Réglages Système. Relance l’app si macOS te le demande. Pour un
+              démarrage automatique, ajoute-la aux éléments d’ouverture du Mac.
+            </p>
+          </details>
+          <details>
+            <summary>À quoi servent les autorisations ?</summary>
+            <p>
+              L’accessibilité permet d’ouvrir les menus. L’enregistrement de
+              l’écran sert à lire les icônes et le fond de la barre. Les images
+              des icônes sont conservées sur ton Mac. MenuMinimal n’envoie
+              aucune capture sur Internet.
+            </p>
+          </details>
+          <details>
+            <summary>Quelles apps fonctionnent ?</summary>
+            <p>
+              MenuMinimal organise les icônes que macOS rend accessibles.
+              Certaines apps proposent un menu personnalisé qui ne s’ouvre pas à
+              distance. Maintiens ⌥ en cliquant sur « … » pour afficher
+              temporairement les icônes d’origine. Les apps présentées se
+              téléchargent séparément.
+            </p>
+          </details>
+          <details>
+            <summary>Mon Mac est-il compatible ?</summary>
+            <p>
+              La version 2.0 fonctionne sur les Mac équipés d’une puce Apple M1
+              ou ultérieure, sous macOS Tahoe 26 ou plus récent. L’app est
+              signée et notariée par Apple.
+              <a href="download/SHA256SUMS">Vérifier l’empreinte SHA‑256</a>
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Par <a href="https://melvynx.dev">Melvyn Malherbe</a></span
+      ><a href="https://melvynx.dev/apps">Toutes mes apps Mac ↗</a>
+    </footer>
+  </body>
+</html>

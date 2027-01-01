@@ -1,0 +1,31 @@
+name: Deploy MenuMinimal
+on:
+  push:
+    branches: [main]
+    paths: ['website/**', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: menuminimal-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: cd public/download && sha256sum --check SHA256SUMS && unzip -t MenuMinimal.zip
+      - run: npm run deploy
+        env:
+          CLOUDFLARE_ACCOUNT_ID: 3eb3623a08be565da5444463c39199c4
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

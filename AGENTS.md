@@ -1,0 +1,1 @@
+Build the Mac app with `./build.sh`. Keep personal settings and the icon cache out of version control. Release with `./scripts/release.sh`. Push website changes to main for production and verify the Deploy MenuMinimal workflow and the downloaded ZIP.
