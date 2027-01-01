@@ -17,3 +17,7 @@ Sur Mac avec Xcode 26, lancer `./build.sh`. Le résultat dans `build/MenuMinimal
 ## Distribution
 
 Incrémenter la version dans [Info.plist](Resources/Info.plist), définir `SIGN_IDENTITY` avec une identité Developer ID Application et authentifier `asc`. Lancer `./scripts/release.sh`. Après validation Apple et Gatekeeper, vérifier le ZIP et son empreinte dans [download](website/public/download) puis les inclure dans le commit du site. Le workflow GitHub déploie le site statique sur Cloudflare depuis main. Une modification des sources Swift seule ne remplace jamais le téléchargement.
+
+## Licence
+
+Le code de MenuMinimal est disponible sous [licence MIT](LICENSE). Les marques et icônes des applications tierces restent la propriété de leurs auteurs. La police Geist est distribuée sous sa [propre licence](website/public/geist-license.txt).

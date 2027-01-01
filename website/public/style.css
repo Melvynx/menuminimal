@@ -478,3 +478,11 @@ footer a {
     display: none;
   }
 }
+
+.source {
+  font-weight: 600;
+  color: #15509c;
+}
+.source:hover {
+  text-decoration: underline;
+}
